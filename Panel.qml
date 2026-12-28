@@ -42,6 +42,7 @@ Panel {
   // the endpoint belongs to another account. Protected, but not describable.
   readonly property bool endpointUnknown: controld.ready && controld.endpointState === Model.ENDPOINT_UNKNOWN
   readonly property string guideUrl: "https://github.com/joaodrp/omarchy-controld-panel#readme"
+  readonly property string cliUrl: "https://github.com/joaodrp/controld-cli"
   readonly property string dashboardUrl: "https://controld.com/dashboard"
   // Where an unrecognised setup goes, so the next person with it is covered.
   readonly property string issuesUrl: "https://github.com/joaodrp/omarchy-controld-panel/issues"
@@ -749,7 +750,8 @@ Panel {
           EmptyState {
             visible: controld.checkedInstall && !controld.installed
             title: "Install the Control D CLI"
-            message: "This panel reads your account through cdctl. Install it, then sign in."
+            message: "This panel reads your account through <a href=\"" + root.cliUrl + "\">cdctl</a>. Install it, then sign in."
+            messageFormat: Text.StyledText
           }
 
           EmptyState {
@@ -1727,6 +1729,7 @@ Panel {
     id: emptyState
     property string title: ""
     property string message: ""
+    property int messageFormat: Text.PlainText
     // What went wrong underneath, when there is something to quote.
     property string detail: ""
     property string actionText: "Open setup guide"
@@ -1746,10 +1749,18 @@ Panel {
     }
 
     BodyText {
+      id: messageText
       width: emptyState.width
       text: emptyState.message
+      textFormat: emptyState.messageFormat
       color: root.dim
+      linkColor: Color.accent
       wrapMode: Text.WordWrap
+      onLinkActivated: function(url) { Quickshell.execDetached(["omarchy-launch-browser", url]) }
+
+      HoverHandler {
+        cursorShape: messageText.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+      }
     }
 
     NoticeText {
