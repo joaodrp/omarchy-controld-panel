@@ -4,7 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -21,14 +21,14 @@ Panel {
   // Where the cursor was, so a row retired by a poll does not send it home.
   property int lastCursorIndex: 0
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
-  readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
-  readonly property color hoverFill: bar ? Style.hoverFillFor(bar.foreground, Color.accent) : "transparent"
+  readonly property string fontFamily: bar ? bar.fontFamily : Commons.Style.font.family
+  readonly property color hoverFill: bar ? Commons.Style.hoverFillFor(bar.foreground, Commons.Color.accent) : "transparent"
   // What is chosen, as against where the cursor is: one highlight would say
   // both at once.
-  readonly property color selectedFill: bar ? Style.selectedFillFor(bar.foreground, Color.accent) : "transparent"
+  readonly property color selectedFill: bar ? Commons.Style.selectedFillFor(bar.foreground, Commons.Color.accent) : "transparent"
 
   // Every section hangs off this machine's endpoint, so without one there is
   // nothing to show and the panel says why instead.
@@ -379,7 +379,7 @@ Panel {
     if (!panelFlick || !item) return
     Qt.callLater(function() {
       if (!item) return
-      var margin = Style.space(6)
+      var margin = Commons.Style.space(6)
       var point = item.mapToItem(panelFlick.contentItem, 0, 0)
       var top = point.y
       var bottom = top + item.height
@@ -417,7 +417,7 @@ Panel {
     pointerGate.reset()
     var y = section.mapToItem(panelFlick.contentItem, 0, 0).y
     var maxY = Math.max(0, panelFlick.contentHeight - panelFlick.height)
-    panelFlick.contentY = Math.max(0, Math.min(maxY, y - Style.space(8)))
+    panelFlick.contentY = Math.max(0, Math.min(maxY, y - Commons.Style.space(8)))
   }
 
   function jumpToEdge(bottom) {
@@ -543,7 +543,7 @@ Panel {
         ControldIcon {
           anchors.centerIn: parent
           // The height the rest of the bar's marks paint at.
-          iconSize: Style.space(11)
+          iconSize: Commons.Style.space(11)
           color: root.barIconColor
           badgeColor: root.urgent
           crossed: (controld.checkedInstall && !controld.installed) || root.unprotected
@@ -564,8 +564,8 @@ Panel {
     bar: root.bar
     open: root.opened
     focusTarget: keyCatcher
-    contentWidth: panel.fittedContentWidth(Style.space(380))
-    contentHeight: panel.fittedContentHeight(column.implicitHeight, Style.space(560))
+    contentWidth: panel.fittedContentWidth(Commons.Style.space(380))
+    contentHeight: panel.fittedContentHeight(column.implicitHeight, Commons.Style.space(560))
 
     PanelKeyCatcher {
       id: keyCatcher
@@ -617,7 +617,7 @@ Panel {
         anchors.rightMargin: -panel.padding
         anchors.top: parent.top
         anchors.bottom: legend.visible ? legend.top : parent.bottom
-        anchors.bottomMargin: legend.visible ? Style.space(8) : 0
+        anchors.bottomMargin: legend.visible ? Commons.Style.space(8) : 0
         contentWidth: width
         contentHeight: column.implicitHeight
         clip: true
@@ -629,7 +629,7 @@ Panel {
         Column {
           id: column
           width: panelFlick.width - panel.padding
-          spacing: Style.space(12)
+          spacing: Commons.Style.space(12)
 
           Item {
             width: parent.width
@@ -659,12 +659,12 @@ Panel {
               // and the mark is the way there.
               iconComponent: Component {
                 Item {
-                  implicitWidth: heroMark.implicitWidth + Style.space(10)
-                  implicitHeight: heroMark.implicitHeight + Style.space(10)
+                  implicitWidth: heroMark.implicitWidth + Commons.Style.space(10)
+                  implicitHeight: heroMark.implicitHeight + Commons.Style.space(10)
 
                   Rectangle {
                     anchors.fill: parent
-                    radius: Style.cornerRadius
+                    radius: Commons.Style.cornerRadius
                     color: heroMarkMouse.containsMouse || root.headerHasCursor
                       ? root.hoverFill : "transparent"
                   }
@@ -672,7 +672,7 @@ Panel {
                   ControldIcon {
                     id: heroMark
                     anchors.centerIn: parent
-                    iconSize: Style.font.display
+                    iconSize: Commons.Style.font.display
                     color: root.iconColor
                     badgeColor: root.urgent
                     crossed: (controld.checkedInstall && !controld.installed) || root.unprotected
@@ -797,7 +797,7 @@ Panel {
             id: machineSection
             visible: root.showEndpoint
             width: parent.width
-            spacing: Style.spacing.labelGap
+            spacing: Commons.Style.spacing.labelGap
 
             FactGrid {
               width: parent.width
@@ -836,7 +836,7 @@ Panel {
             id: profilePicker
             visible: root.profilePickerOpen
             width: parent.width
-            spacing: Style.spacing.labelGap
+            spacing: Commons.Style.spacing.labelGap
 
             Repeater {
               model: root.profilePickerOpen ? controld.profiles : []
@@ -854,11 +854,11 @@ Panel {
                 readonly property bool switching: enforced && controld.enforceBusy
 
                 width: profilePicker.width
-                implicitHeight: profileLabel.implicitHeight + Style.space(10)
+                implicitHeight: profileLabel.implicitHeight + Commons.Style.space(10)
                 hasCursor: root.cursorActive && root.cursorKey === cursorKey
                 current: enforced
                 foreground: root.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 fill: root.hoverFill
                 currentFill: root.selectedFill
 
@@ -866,24 +866,24 @@ Panel {
                   textFormat: Text.PlainText
                   id: profileLabel
                   anchors.left: parent.left
-                  anchors.leftMargin: Style.space(8)
+                  anchors.leftMargin: Commons.Style.space(8)
                   // Bounded by whatever is to its right, so a profile named at
                   // length is cut rather than drawn through the panel edge.
                   anchors.right: profileStatus.visible ? profileStatus.left : parent.right
-                  anchors.rightMargin: Style.space(8)
+                  anchors.rightMargin: Commons.Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
                   elide: Text.ElideRight
                   text: profileRow.modelData.name
                   color: root.foreground
                   font.family: root.fontFamily
-                  font.pixelSize: Style.font.bodySmall
+                  font.pixelSize: Commons.Style.font.bodySmall
                   font.bold: profileRow.enforced
                 }
 
                 CaptionText {
                   id: profileStatus
                   anchors.right: parent.right
-                  anchors.rightMargin: Style.space(8)
+                  anchors.rightMargin: Commons.Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
                   visible: profileRow.enforced
                   text: profileRow.switching ? "switching..." : "in force"
@@ -915,7 +915,7 @@ Panel {
             id: statsSection
             visible: root.showStats
             width: parent.width
-            spacing: Style.space(10)
+            spacing: Commons.Style.space(10)
 
             // The window governs everything in this section, so it sits with
             // the section's own title.
@@ -970,8 +970,8 @@ Panel {
             Column {
               width: parent.width
               visible: controld.stats !== null
-              spacing: Style.space(10)
-              topPadding: Style.space(4)
+              spacing: Commons.Style.space(10)
+              topPadding: Commons.Style.space(4)
 
               SectionHeader {
                 text: "BREAKDOWN"
@@ -1013,7 +1013,7 @@ Panel {
             Column {
               width: parent.width
               visible: root.destinationRows.length > 0
-              spacing: Style.space(6)
+              spacing: Commons.Style.space(6)
 
               SectionHeader {
                 text: "DESTINATIONS"
@@ -1045,7 +1045,7 @@ Panel {
             id: activitySection
             visible: root.showActivity
             width: parent.width
-            spacing: Style.space(8)
+            spacing: Commons.Style.space(8)
 
             // The verdict governs the whole log, so it sits with the section's
             // own title, as the window does for statistics.
@@ -1064,7 +1064,7 @@ Panel {
             // the panel.
             RowLayout {
               width: parent.width
-              spacing: Style.space(8)
+              spacing: Commons.Style.space(8)
 
               Item { Layout.fillWidth: true }
 
@@ -1102,7 +1102,7 @@ Panel {
             Column {
               id: activityColumn
               width: parent.width
-              spacing: Style.space(6)
+              spacing: Commons.Style.space(6)
 
               // New lookups arrive at the top on every repoll, so every row
               // below shifts down under whatever the pointer was aiming at.
@@ -1141,7 +1141,7 @@ Panel {
             id: rulesSection
             visible: root.showRules
             width: parent.width
-            spacing: Style.space(10)
+            spacing: Commons.Style.space(10)
 
             // The machine facts above already name the profile these rules
             // belong to.
@@ -1178,22 +1178,22 @@ Panel {
               visible: root.addRuleOpen
               width: parent.width
               sourceComponent: Column {
-                spacing: Style.space(8)
-                topPadding: Style.space(2)
+                spacing: Commons.Style.space(8)
+                topPadding: Commons.Style.space(2)
 
                 TextField {
                   id: addRuleHost
                   width: parent.width
                   placeholderText: "hostname, or *.example.com"
                   foreground: root.foreground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   onAccepted: root.submitAddRule(text)
                   Component.onCompleted: forceActiveFocus()
                 }
 
                 RowLayout {
                   width: parent.width
-                  spacing: Style.space(8)
+                  spacing: Commons.Style.space(8)
 
                   ChipGroup {
                     options: [{ value: "block", label: "Block" }, { value: "bypass", label: "Bypass" }]
@@ -1215,7 +1215,7 @@ Panel {
             Column {
               id: ruleColumn
               width: parent.width
-              spacing: Style.space(6)
+              spacing: Commons.Style.space(6)
 
               Repeater {
                 model: controld.visibleRuleRows
@@ -1256,29 +1256,29 @@ Panel {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        spacing: Style.space(6)
+        spacing: Commons.Style.space(6)
 
         PanelSeparator { foreground: root.foreground }
 
         GridLayout {
           width: parent.width
           columns: 3
-          columnSpacing: Style.space(12)
-          rowSpacing: Style.space(3)
+          columnSpacing: Commons.Style.space(12)
+          rowSpacing: Commons.Style.space(3)
 
           Repeater {
             model: root.legendKeys
 
             Row {
               required property var modelData
-              spacing: Style.space(6)
+              spacing: Commons.Style.space(6)
               // Equal thirds, so the keys line up as columns rather than
               // drifting with the length of each description.
               Layout.fillWidth: true
               Layout.preferredWidth: 1
 
               CaptionText {
-                width: Style.space(30)
+                width: Commons.Style.space(30)
                 horizontalAlignment: Text.AlignRight
                 text: modelData.key
                 color: Qt.darker(root.foreground, 1.25)
@@ -1309,14 +1309,14 @@ Panel {
     color: root.dim
     textFormat: Text.PlainText
     font.family: root.fontFamily
-    font.pixelSize: Style.font.caption
+    font.pixelSize: Commons.Style.font.caption
   }
 
   component BodyText: Text {
     color: root.foreground
     textFormat: Text.PlainText
     font.family: root.fontFamily
-    font.pixelSize: Style.font.body
+    font.pixelSize: Commons.Style.font.body
   }
 
   // A line across the panel: a failure, or the hint that follows one.
@@ -1325,7 +1325,7 @@ Panel {
     color: root.urgent
     textFormat: Text.PlainText
     font.family: root.fontFamily
-    font.pixelSize: Style.font.bodySmall
+    font.pixelSize: Commons.Style.font.bodySmall
     wrapMode: Text.WordWrap
   }
 
@@ -1336,7 +1336,7 @@ Panel {
     property string text: ""
 
     width: parent.width
-    spacing: Style.space(8)
+    spacing: Commons.Style.space(8)
 
     PanelSectionHeader {
       text: sectionHeader.text
@@ -1349,17 +1349,17 @@ Panel {
 
   component ChipGroup: ButtonGroup {
     foreground: root.foreground
-    accent: Color.accent
+    accent: Commons.Color.accent
     fontFamily: root.fontFamily
-    fontSize: Style.font.caption
+    fontSize: Commons.Style.font.caption
   }
 
   component ChipButton: Button {
     bordered: true
     foreground: root.foreground
-    accent: Color.accent
+    accent: Commons.Color.accent
     fontFamily: root.fontFamily
-    fontSize: Style.font.caption
+    fontSize: Commons.Style.font.caption
   }
 
   // Fills the row it is declared in: pointing at a row selects it, and the
@@ -1398,7 +1398,7 @@ Panel {
     // A fixed cell, not the glyph's own width: these glyphs do not all advance
     // the same, so sizing to the one on show would slide the hostname sideways
     // whenever the pointer changes it.
-    Layout.preferredWidth: Style.space(22)
+    Layout.preferredWidth: Commons.Style.space(22)
     Layout.preferredHeight: glyphText.implicitHeight
     Layout.alignment: Qt.AlignVCenter
 
@@ -1410,7 +1410,7 @@ Panel {
       color: rowGlyph.glyphColor
       opacity: rowGlyph.glyphOpacity
       font.family: root.fontFamily
-      font.pixelSize: Style.font.icon
+      font.pixelSize: Commons.Style.font.icon
     }
 
     MouseArea {
@@ -1439,20 +1439,20 @@ Panel {
     property var group: null
     readonly property int ruleTotal: group ? group.rules.length : 0
 
-    implicitHeight: folderInner.implicitHeight + Style.space(6)
+    implicitHeight: folderInner.implicitHeight + Commons.Style.space(6)
 
     RowLayout {
       id: folderInner
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      anchors.leftMargin: Style.space(6)
-      anchors.rightMargin: Style.space(6)
-      spacing: Style.space(8)
+      anchors.leftMargin: Commons.Style.space(6)
+      anchors.rightMargin: Commons.Style.space(6)
+      spacing: Commons.Style.space(8)
 
       CaptionText {
         text: "󰉋"
-        Layout.preferredWidth: Style.space(22)
+        Layout.preferredWidth: Commons.Style.space(22)
         Layout.alignment: Qt.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
       }
@@ -1476,8 +1476,8 @@ Panel {
   // the label in the next.
   component FactGrid: GridLayout {
     columns: 4
-    columnSpacing: Style.space(12)
-    rowSpacing: Style.spacing.labelGap
+    columnSpacing: Commons.Style.space(12)
+    rowSpacing: Commons.Style.spacing.labelGap
   }
 
   component InfoLabel: Text {
@@ -1485,7 +1485,7 @@ Panel {
     opacity: 0.6
     textFormat: Text.PlainText
     font.family: root.fontFamily
-    font.pixelSize: Style.font.bodySmall
+    font.pixelSize: Commons.Style.font.bodySmall
     Layout.fillWidth: true
     Layout.preferredWidth: 3
   }
@@ -1495,7 +1495,7 @@ Panel {
     color: root.foreground
     textFormat: Text.PlainText
     font.family: root.fontFamily
-    font.pixelSize: Style.font.bodySmall
+    font.pixelSize: Commons.Style.font.bodySmall
     // Deliberately not elided. Every value here comes from a closed set -- an
     // endpoint id, a protocol name, a resolver, an action -- and letting the
     // text keep its own width is what makes the grid lend the long ones room
@@ -1512,7 +1512,7 @@ Panel {
     horizontalAlignment: Text.AlignRight
     // Reserve the glyph's width whether or not it is showing, so the value
     // does not shift sideways under the pointer.
-    rightPadding: actionable ? copyGlyph.width + Style.space(4) : 0
+    rightPadding: actionable ? copyGlyph.width + Commons.Style.space(4) : 0
 
     CaptionText {
       id: copyGlyph
@@ -1571,7 +1571,7 @@ Panel {
       return out
     }
 
-    implicitHeight: Style.space(44)
+    implicitHeight: Commons.Style.space(44)
 
     Shape {
       anchors.fill: parent
@@ -1588,7 +1588,7 @@ Panel {
       }
 
       ShapePath {
-        strokeWidth: Math.max(1, Style.space(2))
+        strokeWidth: Math.max(1, Commons.Style.space(2))
         strokeColor: Qt.darker(root.foreground, 1.3)
         fillColor: "transparent"
         capStyle: ShapePath.RoundCap
@@ -1614,14 +1614,14 @@ Panel {
     property string cursorPrefix: ""
 
     visible: rows.length > 0
-    spacing: Style.space(1)
+    spacing: Commons.Style.space(1)
 
     // A level below the block headers above it: same shape, less weight.
     CaptionText {
       text: meterList.title
       visible: meterList.title !== ""
-      bottomPadding: Style.space(4)
-      topPadding: Math.ceil(Style.font.caption * 0.15)
+      bottomPadding: Commons.Style.space(4)
+      topPadding: Math.ceil(Commons.Style.font.caption * 0.15)
     }
 
     Repeater {
@@ -1653,7 +1653,7 @@ Panel {
     property int hits: 0
     property real ratio: 0
 
-    implicitHeight: rowLabel.implicitHeight + Style.spacing.sm * 2
+    implicitHeight: rowLabel.implicitHeight + Commons.Style.spacing.sm * 2
 
     readonly property bool interactive: copyValue !== ""
     readonly property bool hasCursor: cursorKey !== "" && root.cursorActive && root.cursorKey === cursorKey
@@ -1665,7 +1665,7 @@ Panel {
       id: rowLabel
       anchors.left: parent.left
       anchors.right: meterTrack.left
-      anchors.rightMargin: Style.space(10)
+      anchors.rightMargin: Commons.Style.space(10)
       anchors.verticalCenter: parent.verticalCenter
       text: meterRow.label
       color: meterRow.hot ? root.foreground : Qt.darker(root.foreground, 1.25)
@@ -1675,12 +1675,12 @@ Panel {
     Rectangle {
       id: meterTrack
       anchors.right: rowValue.left
-      anchors.rightMargin: Style.space(10)
+      anchors.rightMargin: Commons.Style.space(10)
       anchors.verticalCenter: parent.verticalCenter
       // The label carries the identity, so the bar takes only what it needs
       // to stay readable as a comparison.
       width: parent.width * 0.22
-      height: Math.max(Style.space(3), Math.round(Style.spacing.controlHeight * 0.10))
+      height: Math.max(Commons.Style.space(3), Math.round(Commons.Style.spacing.controlHeight * 0.10))
       radius: height / 2
       color: Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.10)
 
@@ -1702,7 +1702,7 @@ Panel {
       id: rowValue
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      width: Style.space(38)
+      width: Commons.Style.space(38)
       horizontalAlignment: Text.AlignRight
       text: Model.formatCount(meterRow.hits)
       color: root.dim
@@ -1736,7 +1736,7 @@ Panel {
     property string actionUrl: root.guideUrl
 
     width: parent.width
-    spacing: Style.space(6)
+    spacing: Commons.Style.space(6)
 
     Text {
       textFormat: Text.PlainText
@@ -1744,7 +1744,7 @@ Panel {
       text: emptyState.title
       color: root.foreground
       font.family: root.fontFamily
-      font.pixelSize: Style.font.subtitle
+      font.pixelSize: Commons.Style.font.subtitle
       wrapMode: Text.WordWrap
     }
 
@@ -1754,7 +1754,7 @@ Panel {
       text: emptyState.message
       textFormat: emptyState.messageFormat
       color: root.dim
-      linkColor: Color.accent
+      linkColor: Commons.Color.accent
       wrapMode: Text.WordWrap
       onLinkActivated: function(url) { Quickshell.execDetached(["omarchy-launch-browser", url]) }
 
@@ -1772,12 +1772,12 @@ Panel {
       // A state that deliberately offers no action offers no agent either:
       // being paused on purpose is not a thing to go debugging.
       visible: emptyState.actionText !== ""
-      spacing: Style.space(8)
-      topPadding: Style.space(4)
+      spacing: Commons.Style.space(8)
+      topPadding: Commons.Style.space(4)
 
       ChipButton {
         text: emptyState.actionText
-        fontSize: Style.font.body
+        fontSize: Commons.Style.font.body
         onClicked: Quickshell.execDetached(["omarchy-launch-browser", emptyState.actionUrl])
       }
 
@@ -1785,7 +1785,7 @@ Panel {
       // nothing to ask about, and this is where somebody stuck already is.
       ChipButton {
         text: "Ask an agent"
-        fontSize: Style.font.body
+        fontSize: Commons.Style.font.body
         onClicked: root.askAgent()
       }
     }
@@ -1801,7 +1801,7 @@ Panel {
     readonly property bool hasCursor: cursorKey !== "" && root.cursorActive && root.cursorKey === cursorKey
     readonly property bool hot: moreMouse.containsMouse || hasCursor
 
-    implicitHeight: moreLabel.implicitHeight + Style.spacing.sm * 2
+    implicitHeight: moreLabel.implicitHeight + Commons.Style.spacing.sm * 2
 
     CaptionText {
       id: moreLabel
@@ -1857,13 +1857,13 @@ Panel {
     // and saying it twice just makes it louder.
     property color verdictColor: {
       if (glyphReached && actionable) return root.foreground
-      if (applied) return Color.accent
+      if (applied) return Commons.Color.accent
       return blocked ? root.foreground : root.dim
     }
 
     Behavior on verdictColor { ColorAnimation { duration: 60 } }
 
-    implicitHeight: activityText.implicitHeight + Style.spacing.sm * 2
+    implicitHeight: activityText.implicitHeight + Commons.Style.spacing.sm * 2
 
     // Declared before the row's contents and therefore beneath them, so the
     // glyph takes its own clicks and everything else falls through to the row.
@@ -1878,7 +1878,7 @@ Panel {
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      spacing: Style.space(8)
+      spacing: Commons.Style.space(8)
 
       RowGlyph {
         glyph: activityRow.actionable && activityRow.glyphReached
@@ -1900,7 +1900,7 @@ Panel {
       ColumnLayout {
         id: activityText
         Layout.fillWidth: true
-        spacing: Style.space(1)
+        spacing: Commons.Style.space(1)
 
         BodyText {
           Layout.fillWidth: true
@@ -1955,8 +1955,8 @@ Panel {
     foreground: root.foreground
     fill: root.hoverFill
 
-    implicitHeight: ruleContent.implicitHeight + Style.spacing.rowPaddingX
-      + (confirming ? confirmStrip.implicitHeight + Style.space(8) : 0)
+    implicitHeight: ruleContent.implicitHeight + Commons.Style.spacing.rowPaddingX
+      + (confirming ? confirmStrip.implicitHeight + Commons.Style.space(8) : 0)
 
     RowMouseArea {
       id: ruleMouse
@@ -1969,10 +1969,10 @@ Panel {
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.top: parent.top
-      anchors.topMargin: Style.spacing.rowPaddingX / 2
-      anchors.leftMargin: Style.space(10)
-      anchors.rightMargin: Style.space(8)
-      spacing: Style.space(8)
+      anchors.topMargin: Commons.Style.spacing.rowPaddingX / 2
+      anchors.leftMargin: Commons.Style.space(10)
+      anchors.rightMargin: Commons.Style.space(8)
+      spacing: Commons.Style.space(8)
 
       // At rest the glyph says what the rule does; reaching for it says what
       // the click does, which is not the same question -- toggling leaves the
@@ -1996,7 +1996,7 @@ Panel {
       ColumnLayout {
         id: ruleContent
         Layout.fillWidth: true
-        spacing: Style.space(1)
+        spacing: Commons.Style.space(1)
 
         BodyText {
           Layout.fillWidth: true
@@ -2026,7 +2026,7 @@ Panel {
         tooltipText: ruleRow.confirming ? "" : "Delete this rule"
         foreground: root.foreground
         fontFamily: root.fontFamily
-        fontSize: Style.font.caption
+        fontSize: Commons.Style.font.caption
         opacity: ruleRow.hasCursor || ruleDeleteHovered ? 1.0 : 0.35
         Layout.alignment: Qt.AlignVCenter
         onHovered: function(on) { ruleRow.ruleDeleteHovered = on }
@@ -2042,10 +2042,10 @@ Panel {
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.top: ruleTop.bottom
-      anchors.topMargin: Style.space(8)
-      anchors.leftMargin: Style.space(40)
-      anchors.rightMargin: Style.space(8)
-      spacing: Style.space(8)
+      anchors.topMargin: Commons.Style.space(8)
+      anchors.leftMargin: Commons.Style.space(40)
+      anchors.rightMargin: Commons.Style.space(8)
+      spacing: Commons.Style.space(8)
 
       CaptionText {
         text: "Delete this rule?"

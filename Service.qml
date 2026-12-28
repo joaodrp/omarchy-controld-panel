@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // Owns every cdctl process and the state the panel renders. Reads through the
@@ -460,7 +460,7 @@ Item {
   function copyToClipboard(value) {
     var text = String(value || "")
     if (text === "") return
-    Quickshell.execDetached(["bash", "-c", "printf %s " + Util.shellQuote(text) + " | wl-copy"])
+    Quickshell.execDetached(["bash", "-c", "printf %s " + Commons.Util.shellQuote(text) + " | wl-copy"])
   }
 
   function refresh() {
