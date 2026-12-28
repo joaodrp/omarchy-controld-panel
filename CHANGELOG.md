@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/joaodrp/omarchy-controld-panel/compare/v1.0.5...v1.0.6) (2026-12-28)
+
+
+### Bug Fixes
+
+* qualify qs.Commons imports for Qt 6.12 compatibility ([#5](https://github.com/joaodrp/omarchy-controld-panel/issues/5)) ([53c6b55](https://github.com/joaodrp/omarchy-controld-panel/commit/53c6b55bb089c5e5cc5f6848190622969f45f132))
+
 ## [1.0.5](https://github.com/joaodrp/omarchy-controld-panel/compare/v1.0.4...v1.0.5) (2026-12-28)
 
 
