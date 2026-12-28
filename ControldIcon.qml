@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The Control D mark rendered natively from its SVG paths (a 42x38 viewBox),
@@ -11,9 +11,9 @@ Item {
 
   // The mark's painted height, which is what lines it up with its neighbours.
   // Width follows the mark's own aspect: it is a wide silhouette, not a square.
-  property real iconSize: Style.font.icon
-  property color color: Color.foreground
-  property color badgeColor: Color.urgent
+  property real iconSize: Commons.Style.font.icon
+  property color color: Commons.Color.foreground
+  property color badgeColor: Commons.Color.urgent
   property bool crossed: false
   property bool warning: false
 
@@ -86,6 +86,6 @@ Item {
     color: root.badgeColor
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    borderSpec: Border.flat(Color.popups.background, 1)
+    borderSpec: Commons.Border.flat(Commons.Color.popups.background, 1)
   }
 }
